@@ -2,3 +2,4 @@ id,timestamp,match,bet_team,sport,odds,ev_plus,stake,ai_prob,edge_pct,rainbet_mu
 Dallas Mavericks vs Boston Celtics_214400,2026-11-30T21:44:00.575238,Dallas Mavericks vs Boston Celtics,Dallas Mavericks,NBA,2.132,0.0762,6.31,0.5047916666666667,3.57,2.132,High EV,PENDING,
 Sacramento Kings vs New Orleans Pelicans_214400,2026-11-30T21:44:00.575305,Sacramento Kings vs New Orleans Pelicans,Sacramento Kings,NBA,2.058,0.0651,5.77,0.5175645756457565,3.17,2.058,High EV,PENDING,
 Alice Tubello vs Oceane Dodin_214400,2026-11-30T21:44:00.575350,Alice Tubello vs Oceane Dodin,Alice Tubello,Tennis,2.196,0.0652,5.9,0.4850545029846873,2.97,2.196,High EV,PENDING,
+Charlotte Hornets vs Washington Wizards_234127,2026-11-30T23:41:27.941862,Charlotte Hornets vs Washington Wizards,Charlotte Hornets,NBA,1.648,0.0537,8.02,0.6393772332822869,3.26,1.648,High EV,PENDING,
