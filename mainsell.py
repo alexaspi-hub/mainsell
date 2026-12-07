@@ -15,11 +15,14 @@ os.environ["CURL_CA_BUNDLE"]     = ""
 os.environ["REQUESTS_CA_BUNDLE"] = ""
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-_orig_getaddrinfo = socket.getaddrinfo
-def _ipv4_only(*args, **kwargs):
-    res = _orig_getaddrinfo(*args, **kwargs)
-    return [r for r in res if r[0] == socket.AF_INET] or res
-socket.getaddrinfo = _ipv4_only
+# Patch once only: Streamlit reruns this script in the same process, and
+# re-wrapping on every rerun makes the wrapper call itself forever.
+if not hasattr(socket, "_orig_getaddrinfo"):
+    socket._orig_getaddrinfo = socket.getaddrinfo
+    def _ipv4_only(*args, **kwargs):
+        res = socket._orig_getaddrinfo(*args, **kwargs)
+        return [r for r in res if r[0] == socket.AF_INET] or res
+    socket.getaddrinfo = _ipv4_only
 
 # =============================================================================
 # API KEYS
