@@ -449,6 +449,13 @@ def apply_rainbet_haircut(decimal_odds: float) -> float:
 # =============================================================================
 # PREMIUM ODDS API
 # =============================================================================
+# Lower-tier tennis filter: skip ITF / Challenger / qualifying / futures events.
+_SMALL_TENNIS_KEYWORDS = ("itf", "challenger", "qualif", "futures", "utr")
+
+def _is_small_tennis(ev: dict) -> bool:
+    text = " ".join(str(v) for v in ev.values() if isinstance(v, str)).lower()
+    return any(k in text for k in _SMALL_TENNIS_KEYWORDS)
+
 @st.cache_data(ttl=900, show_spinner=False)
 def fetch_premium_odds(sport_key: str) -> pd.DataFrame:
     if not ODDS_API_KEY:
@@ -500,6 +507,8 @@ def fetch_premium_odds(sport_key: str) -> pd.DataFrame:
     rows = []; skipped_imp = 0; skipped_bk = 0
 
     for ev in events:
+        if sport_label == "Tennis" and _is_small_tennis(ev):
+            continue
         try:
             event_id = ev.get("event_id", "")
             home_raw  = ev.get("home_team", "")
