@@ -2,3 +2,4 @@ id,timestamp,match,bet_team,sport,odds,ev_plus,stake,ai_prob,edge_pct,rainbet_mu
 Atlanta Hawks vs Boston Celtics_230106,2026-12-08T23:01:06.372978,Atlanta Hawks vs Boston Celtics,Atlanta Hawks,NBA,2.564,0.0938,9.18,0.426600790513834,3.66,2.564,High EV,PENDING,
 Green Bay Packers vs Buffalo Bills_230106,2026-12-08T23:01:06.373044,Green Bay Packers vs Buffalo Bills,Green Bay Packers,NFL,2.196,0.0542,3.33,0.48005450298468727,2.47,2.196,High EV,PENDING,
 Washington Commanders vs Houston Texans_230106,2026-12-08T23:01:06.373087,Washington Commanders vs Houston Texans,Washington Commanders,NFL,2.196,0.0513,3.15,0.478720083246618,2.33,2.196,High EV,PENDING,
+Cincinnati Bengals vs Kansas City Chiefs_000110,2026-12-09T00:01:10.996507,Cincinnati Bengals vs Kansas City Chiefs,Cincinnati Bengals,NFL,2.196,0.0496,3.0,0.4779760354258922,2.26,2.196,Value,PENDING,
